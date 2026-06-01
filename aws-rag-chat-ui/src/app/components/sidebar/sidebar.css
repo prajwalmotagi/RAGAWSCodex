@@ -104,6 +104,7 @@
   font-size: 13px;
   font-weight: 650;
   text-align: left;
+  text-decoration: none;
 }
 
 .nav-action.primary {
@@ -183,6 +184,32 @@
   border-right: 1.8px solid currentColor;
   border-bottom: 1.8px solid currentColor;
   transform: rotate(25deg);
+}
+
+.code-icon {
+  border: 1.8px solid currentColor;
+  border-radius: 4px;
+}
+
+.code-icon::before,
+.code-icon::after {
+  position: absolute;
+  top: 5px;
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-top: 1.8px solid currentColor;
+  border-right: 1.8px solid currentColor;
+}
+
+.code-icon::before {
+  left: 2px;
+  transform: rotate(-135deg);
+}
+
+.code-icon::after {
+  right: 2px;
+  transform: rotate(45deg);
 }
 
 .session-list {

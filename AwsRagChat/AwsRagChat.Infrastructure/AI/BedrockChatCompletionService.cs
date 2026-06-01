@@ -124,6 +124,35 @@ public sealed class BedrockChatCompletionService : IChatCompletionService
         throw new InvalidOperationException("Could not parse Bedrock chat response.");
     }
 
+    public async Task<string> GenerateCodeAnswerAsync(
+        string question,
+        IReadOnlyList<CodeChunk> relevantChunks,
+        CancellationToken cancellationToken = default)
+    {
+        var prompt = PromptBuilder.BuildCodeNavigatorPrompt(
+            question,
+            relevantChunks);
+
+        var responseJson = await InvokeNovaAsync(
+            prompt,
+            "CodeNavigatorAnswer",
+            cancellationToken,
+            ("CodeChunkCount", relevantChunks.Count.ToString()));
+
+        using var document = JsonDocument.Parse(responseJson);
+
+        if (TryReadNovaText(document.RootElement, out var answer))
+        {
+            var trimmedAnswer = answer.Trim();
+
+            return string.IsNullOrWhiteSpace(trimmedAnswer)
+                ? "I could not find matching code in the indexed project files."
+                : trimmedAnswer;
+        }
+
+        throw new InvalidOperationException("Could not parse Bedrock code response.");
+    }
+
     private async Task<string> InvokeNovaAsync(
         string prompt,
         string operation,

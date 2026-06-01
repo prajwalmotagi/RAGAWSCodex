@@ -1,0 +1,193 @@
+<main class="codex-page">
+
+  <header class="codex-header">
+    <div>
+      <p class="panel-kicker">Code Navigator</p>
+      <h1>CodeX</h1>
+      <p>Search indexed source code semantically by file, symbol, endpoint, component, or implementation detail.</p>
+    </div>
+
+    <a
+      class="back-link"
+      routerLink="/">
+      Assistant Chat
+    </a>
+  </header>
+
+  <p
+    *ngIf="errorMessage()"
+    class="codex-alert"
+    role="alert">
+    {{ errorMessage() }}
+  </p>
+
+  <section class="codex-grid">
+    <article class="codex-panel">
+      <div class="section-heading">
+        <h2>Index Source Files</h2>
+        <span>{{ selectedFileSummary() }}</span>
+      </div>
+
+      <label class="field-label">
+        Project ID
+        <input
+          type="text"
+          [ngModel]="projectId()"
+          (ngModelChange)="projectId.set($event)"
+          placeholder="default" />
+      </label>
+
+      <div class="file-row">
+        <label class="file-picker">
+          <input
+            #fileInput
+            type="file"
+            multiple
+            (change)="onFilesSelected($event)" />
+          <span>Choose code files</span>
+        </label>
+
+        <button
+          type="button"
+          class="secondary-button"
+          [disabled]="selectedFiles().length === 0 || loadingUpload()"
+          (click)="clearFiles(fileInput)">
+          Clear
+        </button>
+
+        <button
+          type="button"
+          [disabled]="selectedFiles().length === 0 || loadingUpload()"
+          (click)="uploadCode()">
+          {{ loadingUpload() ? 'Indexing...' : 'Index Code' }}
+        </button>
+      </div>
+
+      <div
+        *ngIf="selectedFiles().length > 0"
+        class="file-summary selected-summary">
+        <div class="summary-title">
+          <strong>Selected files before upload</strong>
+          <span>{{ selectedFiles().length }} files ready</span>
+        </div>
+        <ul>
+          <li *ngFor="let fileName of selectedFileNames()">
+            {{ fileName }}
+          </li>
+        </ul>
+      </div>
+
+      <div
+        *ngIf="uploadResponse() as upload"
+        class="file-summary upload-result">
+        <div class="summary-title">
+          <strong>Indexed project: {{ upload.projectId }}</strong>
+          <span>{{ upload.fileCount }} files · {{ upload.chunkCount }} chunks</span>
+        </div>
+        <p>{{ upload.message }}</p>
+        <ul>
+          <li *ngFor="let file of upload.files">
+            <span>{{ file.fileName }}</span>
+            <small>{{ file.filePath }} · {{ file.language }} · {{ file.chunkCount }} chunks</small>
+          </li>
+        </ul>
+      </div>
+
+      <div class="indexed-files-panel">
+        <div class="summary-title">
+          <strong>Indexed files in project</strong>
+          <button
+            type="button"
+            class="secondary-button compact-button"
+            [disabled]="loadingFiles()"
+            (click)="refreshIndexedFiles()">
+            {{ loadingFiles() ? 'Refreshing...' : 'Refresh' }}
+          </button>
+        </div>
+
+        <p class="project-note">
+          Project: {{ projectId().trim() || 'default' }}
+        </p>
+
+        <div
+          *ngIf="indexedFiles().length === 0"
+          class="empty-files">
+          No indexed files loaded for this project yet.
+        </div>
+
+        <div
+          *ngIf="indexedFiles().length > 0"
+          class="indexed-file-table">
+          <div class="indexed-file-row table-head">
+            <span>File</span>
+            <span>Language</span>
+            <span>Chunks</span>
+          </div>
+
+          <div
+            *ngFor="let file of indexedFiles()"
+            class="indexed-file-row">
+            <span>
+              <strong>{{ file.fileName }}</strong>
+              <small>{{ file.filePath }}</small>
+            </span>
+            <span>{{ file.language }}</span>
+            <span>{{ file.chunkCount }}</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="codex-panel">
+      <div class="section-heading">
+        <h2>Ask CodeX</h2>
+        <span>Semantic code search</span>
+      </div>
+
+      <textarea
+        rows="4"
+        [ngModel]="question()"
+        (ngModelChange)="question.set($event)"
+        placeholder="Where is Cognito login implemented?"></textarea>
+
+      <div class="ask-actions">
+        <button
+          type="button"
+          [disabled]="!question().trim() || loadingAsk()"
+          (click)="askCode()">
+          {{ loadingAsk() ? 'Searching...' : 'Search Code' }}
+        </button>
+      </div>
+    </article>
+  </section>
+
+  <section
+    *ngIf="askResponse() as response"
+    class="results-panel">
+    <div class="section-heading">
+      <h2>Answer</h2>
+      <span>{{ response.snippets.length }} snippets</span>
+    </div>
+
+    <div class="answer-block">
+      {{ response.answer }}
+    </div>
+
+    <div class="snippet-list">
+      <article
+        *ngFor="let snippet of response.snippets"
+        class="snippet-card">
+        <header>
+          <div>
+            <strong>{{ snippet.filePath }}</strong>
+            <span>{{ lineRange(snippet) }} · {{ snippet.language }} · {{ snippet.symbolName || snippet.chunkType }}</span>
+          </div>
+          <small *ngIf="snippet.score">Score {{ snippet.score | number:'1.2-2' }}</small>
+        </header>
+
+        <pre><code>{{ snippet.text }}</code></pre>
+      </article>
+    </div>
+  </section>
+
+</main>

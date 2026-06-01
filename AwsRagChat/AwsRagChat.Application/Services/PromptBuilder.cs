@@ -5,6 +5,48 @@ namespace AwsRagChat.Application.Services;
 
 public static class PromptBuilder
 {
+    public static string BuildCodeNavigatorPrompt(
+        string question,
+        IReadOnlyList<CodeChunk> chunks)
+    {
+        var sb = new StringBuilder();
+
+        sb.AppendLine("You are CodeX, a code navigation assistant.");
+        sb.AppendLine("Answer ONLY from the indexed source code snippets below.");
+        sb.AppendLine("Do not invent files, methods, classes, components, endpoints, line numbers, or behavior.");
+        sb.AppendLine("The caller only sends this prompt when at least one retrieved code snippet exists.");
+        sb.AppendLine("Never respond with: I could not find matching code in the indexed project files.");
+        sb.AppendLine("If the snippets only partially answer the question, say what the snippets do show and what is not visible in them.");
+        sb.AppendLine("Return a short explanation followed by relevant file paths and line ranges.");
+        sb.AppendLine("For show, give me, display, or code questions, include the most relevant fenced code block copied from the provided snippets.");
+        sb.AppendLine("For questions about classes, methods, components, endpoints, services, or configuration, report only declarations or behavior visible in the snippets.");
+        sb.AppendLine("If a snippet or file has no class declarations, honestly say it contains no class declarations and describe the visible top-level code instead.");
+        sb.AppendLine("Always preserve file path, line numbers, language, and relevant snippet text when answering.");
+        sb.AppendLine();
+        sb.AppendLine("Indexed code snippets:");
+        sb.AppendLine();
+
+        for (var i = 0; i < chunks.Count; i++)
+        {
+            var chunk = chunks[i];
+            sb.AppendLine($"[code{i + 1}]");
+            sb.AppendLine($"File: {TrimToMaxLength(chunk.FilePath, 240)}");
+            sb.AppendLine($"Language: {chunk.Language}");
+            sb.AppendLine($"Symbol: {TrimToMaxLength(chunk.SymbolName, 180)}");
+            sb.AppendLine($"Lines: {chunk.StartLine}-{chunk.EndLine}");
+            sb.AppendLine("Code:");
+            sb.AppendLine("```" + chunk.Language);
+            sb.AppendLine(TrimToMaxLength(chunk.Text, 2400));
+            sb.AppendLine("```");
+            sb.AppendLine();
+        }
+
+        sb.AppendLine("Current User Question:");
+        sb.AppendLine(question);
+
+        return sb.ToString();
+    }
+
     public static string BuildKnowledgeOverviewPrompt(
         IReadOnlyList<string> knowledgeSignals)
     {

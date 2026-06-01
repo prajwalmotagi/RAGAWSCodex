@@ -1,0 +1,371 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--bg-0);
+}
+
+.codex-page {
+  display: grid;
+  gap: 18px;
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 42px;
+}
+
+.codex-header,
+.codex-panel,
+.results-panel {
+  border: 1px solid var(--border-0);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.codex-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 20px;
+}
+
+.codex-header h1,
+.section-heading h2 {
+  margin: 0;
+  color: var(--text-0);
+}
+
+.codex-header h1 {
+  font-size: 30px;
+  font-weight: 720;
+}
+
+.codex-header p:last-child {
+  margin: 6px 0 0;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  border: 1px solid var(--border-0);
+  border-radius: 7px;
+  background: #ffffff;
+  color: var(--brand-0);
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.codex-alert {
+  margin: 0;
+  border: 1px solid #fecdd3;
+  border-radius: 8px;
+  background: #fff1f2;
+  color: var(--danger-0);
+  padding: 11px 12px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.codex-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 18px;
+}
+
+.codex-panel,
+.results-panel {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-heading h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.section-heading span {
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.field-label {
+  display: grid;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.file-row,
+.ask-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.file-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  border: 1px dashed var(--border-1);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text-1);
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.file-picker input {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.secondary-button {
+  border-color: var(--border-0);
+  background: #ffffff;
+  color: var(--text-1);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.file-summary {
+  border: 1px solid var(--border-0);
+  border-radius: 8px;
+  background: var(--surface-2);
+  padding: 12px;
+}
+
+.selected-summary {
+  background: #ffffff;
+}
+
+.summary-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.summary-title span {
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.file-summary strong {
+  color: var(--text-0);
+  font-size: 13px;
+}
+
+.file-summary p {
+  margin: 8px 0 0;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.file-summary ul {
+  display: grid;
+  gap: 5px;
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.file-summary li span {
+  display: block;
+  color: var(--text-1);
+  font-weight: 650;
+}
+
+.file-summary li small {
+  color: var(--text-2);
+  font-size: 11px;
+}
+
+.indexed-files-panel {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--border-0);
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 12px;
+}
+
+.compact-button {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.project-note,
+.empty-files {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.indexed-file-table {
+  overflow: hidden;
+  border: 1px solid var(--border-0);
+  border-radius: 7px;
+}
+
+.indexed-file-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px 64px;
+  gap: 10px;
+  align-items: center;
+  border-top: 1px solid var(--border-0);
+  padding: 9px 10px;
+  color: var(--text-1);
+  font-size: 12px;
+}
+
+.indexed-file-row:first-child {
+  border-top: 0;
+}
+
+.indexed-file-row.table-head {
+  background: #f9fafb;
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.indexed-file-row strong,
+.indexed-file-row small {
+  display: block;
+}
+
+.indexed-file-row strong {
+  overflow: hidden;
+  color: var(--text-0);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.indexed-file-row small {
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.answer-block {
+  white-space: pre-wrap;
+  color: var(--text-1);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.snippet-list {
+  display: grid;
+  gap: 12px;
+}
+
+.snippet-card {
+  overflow: hidden;
+  border: 1px solid var(--border-0);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.snippet-card header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-0);
+  background: #f9fafb;
+  padding: 10px 12px;
+}
+
+.snippet-card strong {
+  display: block;
+  color: var(--text-0);
+  font-size: 13px;
+}
+
+.snippet-card span,
+.snippet-card small {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+pre {
+  max-height: 460px;
+  margin: 0;
+  overflow: auto;
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 14px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+code {
+  font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+@media (max-width: 860px) {
+  .codex-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .codex-header,
+  .section-heading,
+  .summary-title,
+  .snippet-card header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .summary-title span {
+    white-space: normal;
+  }
+
+  .indexed-file-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .file-row,
+  .ask-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .file-row button,
+  .ask-actions button,
+  .file-picker {
+    width: 100%;
+  }
+}

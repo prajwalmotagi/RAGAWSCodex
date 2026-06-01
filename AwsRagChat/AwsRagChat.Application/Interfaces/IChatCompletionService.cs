@@ -22,4 +22,9 @@ public interface IChatCompletionService
     Task<string> GenerateKnowledgeOverviewAsync(
         IReadOnlyList<string> knowledgeSignals,
         CancellationToken cancellationToken = default);
+
+    Task<string> GenerateCodeAnswerAsync(
+        string question,
+        IReadOnlyList<CodeChunk> relevantChunks,
+        CancellationToken cancellationToken = default);
 }

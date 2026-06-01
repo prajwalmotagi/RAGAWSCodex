@@ -118,6 +118,47 @@ export interface ConversationMessage {
   chartData?: ChartData | null;
 }
 
+export interface CodeUploadResponse {
+  projectId: string;
+  fileCount: number;
+  chunkCount: number;
+  files: CodeIndexedFile[];
+  message: string;
+}
+
+export interface CodeIndexedFile {
+  projectId: string;
+  filePath: string;
+  fileName: string;
+  language: string;
+  chunkCount: number;
+}
+
+export interface CodeAskRequest {
+  question: string;
+  projectId?: string | null;
+  topK?: number;
+}
+
+export interface CodeAskResponse {
+  answer: string;
+  snippets: CodeSnippet[];
+}
+
+export interface CodeSnippet {
+  codeChunkId: string;
+  projectId: string;
+  filePath: string;
+  fileName: string;
+  language: string;
+  chunkType: string;
+  symbolName: string;
+  startLine: number;
+  endLine: number;
+  text: string;
+  score: number;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -199,6 +240,48 @@ export class Api {
     return this.http.post<ChatAskResponse>(
       `${this.baseUrl}/Chat/ask`,
       payload
+    );
+  }
+
+  uploadCodeFiles(
+    files: File[],
+    projectId = 'default'
+  ): Observable<CodeUploadResponse> {
+
+    const formData = new FormData();
+
+    files.forEach(file => {
+      formData.append('files', file, file.name);
+      formData.append(
+        'filePaths',
+        ((file as File & { webkitRelativePath?: string }).webkitRelativePath || file.name)
+      );
+    });
+
+    formData.append('projectId', projectId);
+
+    return this.http.post<CodeUploadResponse>(
+      `${this.baseUrl}/Code/upload`,
+      formData
+    );
+  }
+
+  askCodeQuestion(
+    payload: CodeAskRequest
+  ): Observable<CodeAskResponse> {
+
+    return this.http.post<CodeAskResponse>(
+      `${this.baseUrl}/Code/ask`,
+      payload
+    );
+  }
+
+  getCodeProjectFiles(
+    projectId = 'default'
+  ): Observable<CodeIndexedFile[]> {
+
+    return this.http.get<CodeIndexedFile[]>(
+      `${this.baseUrl}/Code/projects/${encodeURIComponent(projectId)}/files`
     );
   }
 }

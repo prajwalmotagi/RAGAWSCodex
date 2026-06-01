@@ -6,12 +6,13 @@ import {
 } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { ConversationSession } from '../../api';
 
 @Component({
   selector: 'app-sidebar',  
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './sidebar.html',
   styleUrls: ['./sidebar.css']
 })

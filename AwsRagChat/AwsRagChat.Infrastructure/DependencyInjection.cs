@@ -44,11 +44,25 @@ public static class DependencyInjection
 
         services.AddScoped<IUserRepository, DynamoDbUserRepository>();
 
+        services.AddScoped<ICodeFileMetadataRepository, DynamoDbCodeFileMetadataRepository>();
+
         services.AddScoped<IEmbeddingService, BedrockEmbeddingService>();
 
         services.AddScoped<IChatCompletionService, BedrockChatCompletionService>();
 
         services.AddScoped<IVectorSearchService, OpenSearchService>();
+
+        services.AddScoped<ICodeChunkingService, CodeChunkingService>();
+
+        services.AddScoped<CodeIndexService>();
+
+        services.AddScoped<ICodeIndexService>(provider =>
+            provider.GetRequiredService<CodeIndexService>());
+
+        services.AddScoped<ICodeVectorSearchService>(provider =>
+            provider.GetRequiredService<CodeIndexService>());
+
+        services.AddScoped<ICodeSearchService, CodeSearchService>();
 
         services.AddScoped<RetrievalService>();
 

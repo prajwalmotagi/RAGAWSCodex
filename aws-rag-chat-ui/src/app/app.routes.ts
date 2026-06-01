@@ -13,6 +13,13 @@ export const routes: Routes = [
     loadChildren: () =>
       import('./features/admin/admin.routes')
         .then(r => r.ADMIN_ROUTES)
+  },
+
+  {
+    path: 'codex',
+    loadComponent: () =>
+      import('./pages/code-navigator/code-navigator')
+        .then(c => c.CodeNavigatorPage)
   }
 
 ];
